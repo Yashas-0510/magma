@@ -1,9 +1,9 @@
-import { motion, useInView } from 'framer-motion';
+import { motion, useInView, Variants } from 'framer-motion';
 import { useRef } from 'react';
 
-const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const prefersReducedMotion = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-const quoteMarkVariants = {
+const quoteMarkVariants: Variants = {
   hidden: { opacity: 0, scale: 0, rotate: -15 },
   visible: {
     opacity: 1,
@@ -13,7 +13,7 @@ const quoteMarkVariants = {
   },
 };
 
-const cardVariants = {
+const cardVariants: Variants = {
   hidden: (i: number) => ({
     opacity: 0,
     x: i % 2 === 0 ? -80 : 80,
@@ -25,14 +25,14 @@ const cardVariants = {
     x: 0,
     y: 0,
     rotate: 0,
-    transition: { duration: 0.9, ease: [0.25, 0.46, 0.45, 0.94] },
+    transition: { duration: 0.9, ease: [0.25, 0.46, 0.45, 0.94] as [number,number,number,number] },
   },
 };
 
 const floatAnimation = {
   animate: {
     y: [0, -6, 0],
-    transition: { duration: 2.5, ease: 'sineInOut', repeat: Infinity, repeatType: 'loop' },
+    transition: { duration: 2.5, ease: 'easeInOut', repeat: Infinity, repeatType: 'loop' as const },
   },
 };
 
@@ -71,8 +71,8 @@ function ReviewCard({ quote, author, index }: { quote: string; author: string; i
 
       <motion.p
         className="review-quote-text"
-        variants={prefersReducedMotion ? {} : floatAnimation}
-        animate={prefersReducedMotion ? {} : 'animate'}
+        animate={prefersReducedMotion ? {} : { y: [0, -6, 0] }}
+        transition={prefersReducedMotion ? {} : { duration: 2.5, ease: 'easeInOut', repeat: Infinity, repeatType: 'loop' as const }}
       >
         {quote}
       </motion.p>

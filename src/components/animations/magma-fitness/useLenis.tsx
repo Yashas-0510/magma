@@ -1,4 +1,4 @@
-import { createLenis } from 'lenis';
+import Lenis from 'lenis';
 
 export const LENIS_DURATION = 1.2;
 

@@ -1,24 +1,24 @@
-import { motion, useInView } from 'framer-motion';
+import { motion, useInView, Variants } from 'framer-motion';
 import { useRef } from 'react';
 
-const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const prefersReducedMotion = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-const imageVariants = {
+const imageVariants: Variants = {
   hidden: { opacity: 0, scale: 0.95, clipPath: 'inset(0 100% 0 0)' },
   visible: (i: number) => ({
     opacity: 1,
     scale: 1,
     clipPath: 'inset(0 0% 0 0)',
-    transition: { delay: i * 0.12, duration: 0.8, ease: [0.22, 1, 0.36, 1] },
+    transition: { delay: i * 0.12, duration: 0.8, ease: [0.22, 1, 0.36, 1] as [number,number,number,number] },
   }),
 };
 
-const cardHoverVariants = {
+const cardHoverVariants: Variants = {
   initial: { scale: 1, boxShadow: '0 4px 20px rgba(0,0,0,0.3)' },
   hover: {
     scale: 1.03,
     boxShadow: '0 8px 40px rgba(255, 107, 44, 0.25)',
-    transition: { duration: 0.3, ease: 'easeOut' },
+    transition: { duration: 0.3, ease: 'easeOut' as const },
   },
 };
 

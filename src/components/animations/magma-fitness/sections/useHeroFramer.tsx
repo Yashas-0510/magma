@@ -1,9 +1,9 @@
-import { motion, useAnimation, useScroll, useTransform } from 'framer-motion';
+import { motion, useAnimation, useScroll, useTransform, Variants } from 'framer-motion';
 import { useEffect, useState } from 'react';
 
-const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const prefersReducedMotion = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-const starVariants = {
+const starVariants: Variants = {
   hidden: { scale: 0, opacity: 0 },
   visible: {
     scale: 1,
@@ -12,21 +12,21 @@ const starVariants = {
   },
 };
 
-const wordVariants = {
+const wordVariants: Variants = {
   hidden: { opacity: 0, y: 40 },
   visible: (i: number) => ({
     opacity: 1,
     y: 0,
-    transition: { delay: i * 0.12, duration: 0.5, ease: [0.25, 0.46, 0.45, 0.94] },
+    transition: { delay: i * 0.12, duration: 0.5, ease: [0.25, 0.46, 0.45, 0.94] as [number,number,number,number] },
   }),
 };
 
-const ctaVariants = {
+const ctaVariants: Variants = {
   hidden: { opacity: 0, y: 30 },
   visible: {
     opacity: 1,
     y: 0,
-    transition: { delay: 0.7, duration: 0.5, ease: [0.25, 0.46, 0.45, 0.94] },
+    transition: { delay: 0.7, duration: 0.5, ease: [0.25, 0.46, 0.45, 0.94] as [number,number,number,number] },
   },
   hover: {
     scale: 1.05,
@@ -102,7 +102,7 @@ export function HeadlineWords({ text }: { text: string }) {
   );
 }
 
-export function CTAPrimary() {
+export function CTAPrimary({ children }: { children?: React.ReactNode }) {
   return (
     <motion.button
       variants={ctaVariants}

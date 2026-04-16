@@ -1,6 +1,5 @@
-import { useRef, useMemo, useEffect } from 'react';
+import { useRef, useMemo } from 'react';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
-import { Particles } from '@react-three/drei';
 import * as THREE from 'three';
 
 const PARTICLE_COUNT = 180;

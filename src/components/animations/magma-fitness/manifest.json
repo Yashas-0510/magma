@@ -1,0 +1,21 @@
+{
+  "business": "MAGMA Fitness",
+  "totalFiles": 15,
+  "files": [
+    "volt-setup.ts",
+    "index.ts",
+    "useLenis.tsx",
+    "sections/useHeroAnimations.ts",
+    "sections/useCtafinalAnimations.ts",
+    "sections/useHeroFramer.tsx",
+    "sections/useCommunityAnimations.ts",
+    "sections/useCommunityFramer.tsx",
+    "sections/useAboutkarthiknaveenAnimations.ts",
+    "sections/useFacilitiesAnimations.ts",
+    "sections/useAboutkarthiknaveenFramer.tsx",
+    "sections/useCtafinalFramer.tsx",
+    "sections/heroParticles.tsx",
+    "sections/cta_finalParticles.tsx",
+    "sections/useFacilitiesFramer.tsx"
+  ]
+}

@@ -1,0 +1,44 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-primary: #080808;
+  --color-secondary: #111111;
+  --color-accent: #FF6B2C;
+  --color-energy: #FFB347;
+  --color-text: #FFF8F0;
+
+  --font-sans: var(--font-space-grotesk);
+  --font-heading: var(--font-anton);
+  --font-tagline: var(--font-bebas);
+}
+
+:root {
+  background-color: var(--color-primary);
+  color: var(--color-text);
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
+
+/* Magma Glow Utilities */
+@utility text-glow {
+  text-shadow: 0 0 20px rgba(255, 107, 44, 0.4), 0 0 40px rgba(255, 179, 71, 0.2);
+}
+
+@utility text-glow-heavy {
+  text-shadow: 0 0 20px rgba(255, 107, 44, 0.7), 0 0 50px rgba(255, 179, 71, 0.4);
+}
+
+@utility box-glow {
+  box-shadow: 0 0 20px rgba(255, 107, 44, 0.3);
+}
+
+/* Custom Selection */
+::selection {
+  background-color: var(--color-accent);
+  color: var(--color-primary);
+}
